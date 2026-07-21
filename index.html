@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#B7A6E8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Activa Doc">
+  <meta name="description" content="Crea, organiza, edita e imprime actividades docentes.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" href="./icons/favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Activa Doc</title>
+</head>
+<body>
+  <div id="onboarding" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <section class="welcome-card">
+      <img src="./icons/icon-192.png" class="app-icon" alt="Ícono de Activa Doc">
+      <p class="eyebrow">Tu espacio docente</p>
+      <h1 id="welcome-title">Bienvenido a Activa Doc</h1>
+      <p>Crea tus actividades de forma rápida y organizada.</p>
+      <form id="onboarding-form" class="stack">
+        <label>Nombre del docente<input id="teacher-name" required maxlength="40" placeholder="Ej.: Paola"></label>
+        <label>Grado o curso principal<input id="teacher-grade" required maxlength="35" placeholder="Ej.: 5.º año"></label>
+        <button class="primary" type="submit">Comenzar</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div><p class="eyebrow">ACTIVA DOC</p><h1 id="screen-title">Inicio</h1></div>
+      <button id="settings-button" class="icon-button" aria-label="Abrir configuración">⚙️</button>
+    </header>
+
+    <main id="main-content">
+      <section id="view-home" class="view active">
+        <article class="hero-card">
+          <div><p class="muted" id="today-date"></p><h2 id="greeting">Hola</h2><p>Así viene la rutina de hoy.</p></div>
+          <button class="primary compact" data-open-form="activity">+ Crear actividad</button>
+        </article>
+
+        <section>
+          <div class="section-heading"><h2>Registro rápido</h2><span>En pocos toques</span></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-open-form="activity" data-focus="grade"><span>🎓</span><strong>Grado</strong></button>
+            <button class="quick-card" data-open-form="activity" data-focus="area"><span>📚</span><strong>Área</strong></button>
+            <button class="quick-card" data-open-form="activity" data-focus="topic"><span>💡</span><strong>Tema</strong></button>
+            <button class="quick-card" data-open-form="note"><span>📝</span><strong>Agregar nota</strong></button>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-heading"><h2>Últimos registros</h2><button class="text-button" data-nav="history">Ver todos</button></div>
+          <div id="latest-records" class="cards-list"></div>
+        </section>
+
+        <section>
+          <div class="section-heading"><h2>Actividades listas</h2><span id="today-total-label">Hoy</span></div>
+          <div id="home-stats" class="stats-grid"></div>
+        </section>
+      </section>
+
+      <section id="view-register" class="view">
+        <div class="section-heading"><div><h2>¿Qué querés crear?</h2><span>Elegí una opción</span></div></div>
+        <div class="register-grid">
+          <button class="register-card" data-open-form="activity" data-focus="area"><span>📚</span><div><strong>Área</strong><small>Materia o espacio curricular</small></div></button>
+          <button class="register-card" data-open-form="activity" data-focus="grade"><span>🎓</span><div><strong>Grado</strong><small>Nivel, año o curso</small></div></button>
+          <button class="register-card" data-open-form="activity" data-focus="topic"><span>💡</span><div><strong>Tema</strong><small>Contenido a trabajar</small></div></button>
+          <button class="register-card" data-open-form="note"><span>📝</span><div><strong>Nota</strong><small>Idea, observación o recordatorio</small></div></button>
+        </div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="toolbar">
+          <label class="search-field"><span>🔎</span><input id="history-search" placeholder="Buscar por área, tema o grado"></label>
+          <input id="history-date" type="date" aria-label="Filtrar por fecha">
+        </div>
+        <div id="history-list" class="cards-list"></div>
+      </section>
+
+      <section id="view-summary" class="view">
+        <div class="summary-switch" role="tablist">
+          <button class="active" data-summary-period="day">Hoy</button>
+          <button data-summary-period="week">7 días</button>
+        </div>
+        <div id="summary-content"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="active" data-nav="home"><span>⌂</span><small>Inicio</small></button>
+      <button data-nav="register"><span>＋</span><small>Registrar</small></button>
+      <button data-nav="history"><span>▤</span><small>Historial</small></button>
+      <button data-nav="summary"><span>◔</span><small>Resumen</small></button>
+    </nav>
+  </div>
+
+  <div id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <section class="modal-card">
+      <div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" class="icon-button" aria-label="Cerrar">✕</button></div>
+      <div id="modal-body"></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
